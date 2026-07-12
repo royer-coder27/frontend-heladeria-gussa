@@ -1,6 +1,9 @@
 import { Link } from 'react-router-dom'
+import { useAuth } from '../hooks/AuthContext'
 
 export const Sidebar = () => {
+  const { cerrarSesion } = useAuth()
+
   return (
     <aside style={{
       width: '220px',
@@ -22,7 +25,11 @@ export const Sidebar = () => {
         <li><Link to="/promociones-admin">Promociones</Link></li>
         <li><Link to="/delivery">Delivery</Link></li>
         <li><Link to="/reportes">Reportes</Link></li>
-        <li><Link to="/login">Cerrar sesión</Link></li>
+        <li>
+          <Link to="/login" onClick={() => cerrarSesion()}>
+            Cerrar sesión
+          </Link>
+        </li>
       </ul>
     </aside>
   )

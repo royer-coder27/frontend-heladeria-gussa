@@ -1,0 +1,209 @@
+.login-contenedor {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+  overflow-y: auto;
+  z-index: 10;
+}
+
+.login-tarjeta {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* ---------- PANEL IZQUIERDO ---------- */
+.login-panel-info {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: var(--color-blanco);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 40px;
+}
+
+.login-panel-info-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(236, 72, 153, 0.15), transparent 40%),
+    linear-gradient(180deg, rgba(12, 24, 48, 0.75) 0%, rgba(12, 24, 48, 0.88) 60%, rgba(12, 24, 48, 0.94) 100%);
+}
+
+.login-panel-info-contenido {
+  position: relative;
+  z-index: 2;
+}
+
+.login-panel-info h2 {
+  color: var(--color-blanco) !important;
+  font-size: 20px;
+  font-weight: 400;
+  font-family: 'Playfair Display', serif;
+  letter-spacing: 1px;
+  margin-bottom: 20px;
+}
+
+.login-panel-info h1 {
+  font-size: 44px;
+  margin: 0 0 18px;
+  color: var(--color-blanco) !important;
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.login-panel-info p {
+  max-width: 320px;
+  font-size: 14px;
+  margin-top: 16px;
+  color: var(--color-blanco) !important;
+  opacity: 0.9;
+  line-height: 1.8;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 300;
+}
+
+.login-destacado {
+  color: var(--color-rosa) !important;
+  font-weight: 600;
+  opacity: 1;
+}
+
+.login-logo-marco {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  background: radial-gradient(circle at 35% 30%, #1a2c52, #0c1830);
+}
+
+.login-logo {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ---------- PANEL DERECHO ---------- */
+.login-panel-formulario {
+  flex: 1;
+  background-color: var(--color-blanco);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+}
+
+.login-panel-formulario h2 {
+  color: var(--color-azul-marino) !important;
+  margin-bottom: 24px;
+  font-size: 24px;
+  font-weight: 700;
+  font-family: 'Poppins', sans-serif;
+}
+
+.login-form {
+  width: 320px;
+}
+
+.login-error {
+  color: var(--color-rojo) !important;
+  font-size: 13px;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.login-botones {
+  margin-top: 12px;
+  display: flex;
+  justify-content: center;
+}
+
+.login-botones button {
+  width: 100%;
+  background: linear-gradient(135deg, #f472b6, var(--color-rosa)) !important;
+  border: none !important;
+  box-shadow: 0 10px 20px rgba(236, 72, 153, 0.3);
+}
+
+.login-olvido {
+  text-align: center;
+  margin-top: 18px;
+  font-size: 13.5px;
+}
+
+.login-olvido a {
+  color: var(--accent) !important;
+  text-decoration: underline;
+}
+
+/* ---------- Etiquetas de los inputs ---------- */
+.login-form label {
+  display: block;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-azul-marino) !important;
+  margin-bottom: 8px;
+}
+
+.login-form svg {
+  color: var(--color-rosa) !important;
+}
+
+/* ---------- Selector de rol ---------- */
+.selector-rol {
+  display: flex;
+  gap: 6px;
+  background: var(--code-bg);
+  border-radius: 12px;
+  padding: 4px;
+  margin-bottom: 1.25rem;
+}
+
+.tab-rol {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 10px 8px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-rosa);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.tab-rol.activo {
+  background: var(--color-azul-marino) !important;
+  color: var(--color-blanco) !important;
+  box-shadow: 0 6px 14px rgba(18, 33, 63, 0.25);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 600px) {
+  .login-tarjeta {
+    flex-direction: column;
+  }
+  .login-panel-info,
+  .login-panel-formulario {
+    padding: 36px 24px;
+  }
+}

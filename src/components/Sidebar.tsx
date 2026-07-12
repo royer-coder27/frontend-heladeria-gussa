@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { useAuth } from '../hooks/AuthContext'
 
 export const Sidebar = () => {
-  const { cerrarSesion } = useAuth()
+  const { rol, cerrarSesion } = useAuth()
 
   return (
     <aside style={{
@@ -14,17 +14,34 @@ export const Sidebar = () => {
     }}>
       <h2 style={{ color: '#ff69b4', marginBottom: '24px' }}>Gussa</h2>
       <ul style={{ listStyle: 'none', padding: 0, display: 'flex', flexDirection: 'column', gap: '12px' }}>
+        {/* Ambos roles */}
         <li><Link to="/dashboard">Dashboard</Link></li>
-        <li><Link to="/productos">Productos</Link></li>
-        <li><Link to="/categorias">Categorías</Link></li>
+
+        {/* Solo Admin */}
+        {rol === 'admin' && <li><Link to="/productos">Productos</Link></li>}
+        {rol === 'admin' && <li><Link to="/categorias">Categorías</Link></li>}
+
+        {/* Ambos roles */}
         <li><Link to="/ventas">Ventas</Link></li>
-        <li><Link to="/compras">Compras</Link></li>
+
+        {/* Solo Admin */}
+        {rol === 'admin' && <li><Link to="/compras">Compras</Link></li>}
+
+        {/* Ambos roles */}
         <li><Link to="/inventario">Inventario</Link></li>
         <li><Link to="/clientes">Clientes</Link></li>
-        <li><Link to="/proveedores">Proveedores</Link></li>
-        <li><Link to="/promociones-admin">Promociones</Link></li>
+
+        {/* Solo Admin */}
+        {rol === 'admin' && <li><Link to="/proveedores">Proveedores</Link></li>}
+        {rol === 'admin' && <li><Link to="/promociones-admin">Promociones</Link></li>}
+
+        {/* Ambos roles */}
         <li><Link to="/delivery">Delivery</Link></li>
-        <li><Link to="/reportes">Reportes</Link></li>
+
+        {/* Solo Admin */}
+        {rol === 'admin' && <li><Link to="/reportes">Reportes</Link></li>}
+
+        {/* Ambos roles */}
         <li>
           <Link to="/login" onClick={() => cerrarSesion()}>
             Cerrar sesión

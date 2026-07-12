@@ -1,0 +1,21 @@
+:root {
+  --color-blanco: #ffffff;
+  --color-crema: #f5f0e6;
+  --color-azul-marino: #1c2b3a;
+  --color-azul-marino-claro: #2e4459;
+  --color-rosa: #e8a0b4;
+  --color-rosa-fuerte: #d97f97;
+  --color-verde: #4caf50;
+  --color-rojo: #e53935;
+  --color-texto: #333333;
+
+  --sombra-suave: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --borde-radio: 12px;
+
+  /* Variables adicionales usadas en Login.css y RecuperarContrasena.css */
+  --bg: #ffffff;
+  --border: #e0e0e0;
+  --shadow: 0 30px 80px rgba(12, 24, 48, 0.25);
+  --accent: #d97f97;
+  --code-bg: #f0f0f0;
+}

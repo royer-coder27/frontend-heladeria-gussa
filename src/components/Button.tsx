@@ -1,3 +1,5 @@
+import './Button.css'
+
 type ButtonProps = {
   texto: string;
   onClick: () => void;
@@ -5,7 +7,7 @@ type ButtonProps = {
 
 export const Button = (props: ButtonProps) => {
   return (
-    <button onClick={props.onClick}>
+    <button className="boton" onClick={props.onClick}>
       {props.texto}
     </button>
   )

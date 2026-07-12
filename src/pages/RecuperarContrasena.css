@@ -1,0 +1,35 @@
+.recuperar-contenedor {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+  padding: 2rem;
+}
+
+.recuperar-panel {
+  max-width: 400px;
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.recuperar-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.recuperar-confirmacion {
+  color: var(--accent);
+  margin: 1.5rem 0;
+}
+
+.recuperar-volver {
+  margin-top: 1.5rem;
+  font-size: 14px;
+}

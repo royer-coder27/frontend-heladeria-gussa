@@ -1,32 +1,43 @@
-import { createContext, useContext, useState } from 'react'
-import type { ReactNode } from 'react'
+import { createContext, useContext, useState, type ReactNode } from 'react'
 
-type AuthContextType = {
-  estaLogueado: boolean;
-  iniciarSesion: () => void;
-  cerrarSesion: () => void;
+type Rol = 'admin' | 'vendedora' | null
+
+interface AuthContextType {
+  autenticado: boolean
+  rol: Rol
+  iniciarSesion: (rolElegido: 'admin' | 'vendedora') => void
+  cerrarSesion: () => void
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined)
 
-type AuthProviderProps = {
-  children: ReactNode;
+const obtenerRolGuardado = (): Rol => {
+  const rolGuardado = localStorage.getItem('gussa-rol')
+  if (rolGuardado === 'admin' || rolGuardado === 'vendedora') {
+    return rolGuardado
+  }
+  return null
 }
 
-export const AuthProvider = (props: AuthProviderProps) => {
-  const [estaLogueado, setEstaLogueado] = useState(false)
+export const AuthProvider = ({ children }: { children: ReactNode }) => {
+  const [rol, setRol] = useState<Rol>(obtenerRolGuardado())
+  const [autenticado, setAutenticado] = useState(obtenerRolGuardado() !== null)
 
-  const iniciarSesion = () => {
-    setEstaLogueado(true)
+  const iniciarSesion = (rolElegido: 'admin' | 'vendedora') => {
+    setAutenticado(true)
+    setRol(rolElegido)
+    localStorage.setItem('gussa-rol', rolElegido)
   }
 
   const cerrarSesion = () => {
-    setEstaLogueado(false)
+    setAutenticado(false)
+    setRol(null)
+    localStorage.removeItem('gussa-rol')
   }
 
   return (
-    <AuthContext.Provider value={{ estaLogueado, iniciarSesion, cerrarSesion }}>
-      {props.children}
+    <AuthContext.Provider value={{ autenticado, rol, iniciarSesion, cerrarSesion }}>
+      {children}
     </AuthContext.Provider>
   )
 }

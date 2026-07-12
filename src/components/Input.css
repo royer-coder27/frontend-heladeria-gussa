@@ -1,0 +1,44 @@
+.campo-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.campo-input-wrapper input {
+  width: 100%;
+  padding-right: 40px;
+  background: #f4f3ec;
+  border: 1px solid #e5e4e7;
+  border-radius: 10px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  padding-left: 14px;
+}
+
+.campo-input-wrapper input.con-icono {
+  padding-left: 38px;
+}
+
+.campo-input-icono {
+  position: absolute;
+  left: 12px;
+  display: flex;
+  color: #db2777;
+  pointer-events: none;
+}
+
+.boton-ver-contrasena {
+  position: absolute;
+  right: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #6b5b63;
+  display: flex;
+  padding: 4px;
+}
+
+.campo-input-wrapper input {
+  color: #1c2b3a !important;
+  background-color: #f4f3ec !important;
+}

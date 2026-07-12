@@ -9,6 +9,7 @@ import { Promociones } from './pages/Promociones'
 import { Nosotros } from './pages/Nosotros'
 import { Contacto } from './pages/Contacto'
 import { Login } from './pages/Login'
+import { RecuperarContrasena } from './pages/RecuperarContrasena'
 
 import { Dashboard } from './pages/Dashboard'
 import { Productos } from './pages/Productos'
@@ -32,22 +33,14 @@ function App() {
       <Route path="/nosotros" element={<PublicLayout><Nosotros /></PublicLayout>} />
       <Route path="/contacto" element={<PublicLayout><Contacto /></PublicLayout>} />
       <Route path="/login" element={<Login />} />
+      <Route path="/recuperar-contrasena" element={<PublicLayout><RecuperarContrasena /></PublicLayout>} />
 
-      {/* Rutas privadas */}
+      {/* Rutas privadas — ambos roles */}
       <Route path="/dashboard" element={
         <RutaProtegida><PrivateLayout><Dashboard /></PrivateLayout></RutaProtegida>
       } />
-      <Route path="/productos" element={
-        <RutaProtegida><PrivateLayout><Productos /></PrivateLayout></RutaProtegida>
-      } />
-      <Route path="/categorias" element={
-        <RutaProtegida><PrivateLayout><Categorias /></PrivateLayout></RutaProtegida>
-      } />
       <Route path="/ventas" element={
         <RutaProtegida><PrivateLayout><Ventas /></PrivateLayout></RutaProtegida>
-      } />
-      <Route path="/compras" element={
-        <RutaProtegida><PrivateLayout><Compras /></PrivateLayout></RutaProtegida>
       } />
       <Route path="/inventario" element={
         <RutaProtegida><PrivateLayout><Inventario /></PrivateLayout></RutaProtegida>
@@ -55,17 +48,28 @@ function App() {
       <Route path="/clientes" element={
         <RutaProtegida><PrivateLayout><Clientes /></PrivateLayout></RutaProtegida>
       } />
-      <Route path="/proveedores" element={
-        <RutaProtegida><PrivateLayout><Proveedores /></PrivateLayout></RutaProtegida>
-      } />
-      <Route path="/promociones-admin" element={
-        <RutaProtegida><PrivateLayout><PromocionesAdmin /></PrivateLayout></RutaProtegida>
-      } />
       <Route path="/delivery" element={
         <RutaProtegida><PrivateLayout><Delivery /></PrivateLayout></RutaProtegida>
       } />
+
+      {/* Rutas privadas — solo Admin */}
+      <Route path="/productos" element={
+        <RutaProtegida rolesPermitidos={['admin']}><PrivateLayout><Productos /></PrivateLayout></RutaProtegida>
+      } />
+      <Route path="/categorias" element={
+        <RutaProtegida rolesPermitidos={['admin']}><PrivateLayout><Categorias /></PrivateLayout></RutaProtegida>
+      } />
+      <Route path="/compras" element={
+        <RutaProtegida rolesPermitidos={['admin']}><PrivateLayout><Compras /></PrivateLayout></RutaProtegida>
+      } />
+      <Route path="/proveedores" element={
+        <RutaProtegida rolesPermitidos={['admin']}><PrivateLayout><Proveedores /></PrivateLayout></RutaProtegida>
+      } />
+      <Route path="/promociones-admin" element={
+        <RutaProtegida rolesPermitidos={['admin']}><PrivateLayout><PromocionesAdmin /></PrivateLayout></RutaProtegida>
+      } />
       <Route path="/reportes" element={
-        <RutaProtegida><PrivateLayout><Reportes /></PrivateLayout></RutaProtegida>
+        <RutaProtegida rolesPermitidos={['admin']}><PrivateLayout><Reportes /></PrivateLayout></RutaProtegida>
       } />
     </Routes>
   )

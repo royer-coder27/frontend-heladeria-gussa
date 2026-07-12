@@ -1,3 +1,4 @@
+import { useAuth } from '../hooks/AuthContext'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Input } from '../components/Input'
@@ -9,21 +10,18 @@ export const Login = () => {
   const [error, setError] = useState('')
 
   const navigate = useNavigate()
+  const { iniciarSesion } = useAuth()
 
   const manejarEnvio = (e: React.FormEvent) => {
     e.preventDefault()
 
-    if (usuario === '' || contrasena === '') {
-      setError('Debes completar usuario y contraseña')
-      return
-    }
-
     if (usuario === 'admin' && contrasena === '1234') {
-      setError('')
-      navigate('/dashboard')
-    } else {
-      setError('Usuario o contraseña incorrectos')
-    }
+  setError('')
+  iniciarSesion()
+  navigate('/dashboard')
+} else {
+  setError('Usuario o contraseña incorrectos')
+}
   }
 
   return (

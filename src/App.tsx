@@ -1,3 +1,4 @@
+import { RutaProtegida } from './routes/RutaProtegida'
 import { PrivateLayout } from './layouts/PrivateLayout'
 import { Routes, Route } from 'react-router-dom'
 import { PublicLayout } from './layouts/PublicLayout'
@@ -40,9 +41,11 @@ function App() {
 
       <Route path="/login" element={<Login />} />
       <Route path="/dashboard" element={
-  <PrivateLayout>
-    <Dashboard />
-  </PrivateLayout>
+  <RutaProtegida>
+    <PrivateLayout>
+      <Dashboard />
+    </PrivateLayout>
+  </RutaProtegida>
 } />
     </Routes>
   )

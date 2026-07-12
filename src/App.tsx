@@ -1,11 +1,12 @@
-import { Button } from './components/Button'
+import { Card } from './components/Card'
 
 function App() {
   return (
-    <div>
-      <h1>Prueba de Button</h1>
-      <Button texto="Guardar" onClick={() => alert('Hiciste clic en Guardar')} />
-      <Button texto="Ingresar" onClick={() => alert('Hiciste clic en Ingresar')} />
+    <div style={{ padding: '20px' }}>
+      <Card>
+        <h2>Ventas del día</h2>
+        <p>S/ 450.00</p>
+      </Card>
     </div>
   )
 }
